@@ -12,6 +12,7 @@ export function Phone({
   alt,
   sizes,
   eager = false,
+  priority = false,
   className,
   style,
 }: {
@@ -20,6 +21,8 @@ export function Phone({
   alt: string;
   sizes: string;
   eager?: boolean;
+  /** The page's largest image (LCP): fetched before everything else. One per page. */
+  priority?: boolean;
   className?: string;
   style?: React.CSSProperties;
 }) {
@@ -34,8 +37,8 @@ export function Phone({
             height={SCREEN_SIZE.height}
             sizes={sizes}
             quality={90}
-            loading={eager ? 'eager' : 'lazy'}
-            fetchPriority={eager ? 'high' : undefined}
+            loading={eager || priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
           />
         </div>
       </div>

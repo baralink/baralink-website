@@ -3,11 +3,11 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Menu } from 'lucide-react';
+import { ArrowUpRight, Menu, MessageCircle, Phone } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import type { Locale } from '@/lib/i18n/locales';
-import { PHONES, telHref } from '@/lib/contact';
+import { PHONES, WHATSAPP_PHONE, telHref, whatsappHref } from '@/lib/contact';
 import { Sheet } from '@/components/ui/Sheet';
 import { cn } from '@/lib/utils';
 
@@ -124,6 +124,40 @@ export default function Header() {
   const isActive = (id: string) => isHomeRoute && active === id;
 
   return (
+    <>
+      {/* thin brand strip above the navigation: scrolls away, the navigation stays */}
+      <div className="on-cobalt bg-primary text-white">
+        <div className="shell flex h-9 items-center justify-center gap-6 text-[12.5px] leading-none font-medium sm:justify-between">
+          <p className="flex min-w-0 items-center gap-2 truncate">
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span className="truncate lg:hidden">{t.announcementShort}</span>
+            <span className="hidden truncate lg:inline">{t.announcement}</span>
+          </p>
+          <div className="hidden shrink-0 items-center gap-5 sm:flex">
+            <a
+              href={telHref(PHONES[0])}
+              data-analytics="contact_click"
+              data-method="phone"
+              className="inline-flex items-center gap-1.5 text-white/85 transition-colors duration-200 hover:text-white"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              {PHONES[0]}
+            </a>
+            <a
+              href={whatsappHref(WHATSAPP_PHONE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-analytics="contact_click"
+              data-method="whatsapp"
+              className="inline-flex items-center gap-1.5 text-white/85 transition-colors duration-200 hover:text-white"
+            >
+              <MessageCircle className="h-3.5 w-3.5" aria-hidden="true" />
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
     <div className="sticky top-0 z-50">
       <header className="border-b border-ink/[0.07] bg-white/80 text-ink backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-white">
         <div className="shell">
@@ -261,5 +295,6 @@ export default function Header() {
         </div>
       </Sheet>
     </div>
+    </>
   );
 }

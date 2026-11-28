@@ -43,7 +43,7 @@ export function Services() {
             return (
               <li
                 key={name}
-                className="group relative flex min-h-[168px] flex-col justify-between gap-6 bg-white p-5 transition-colors duration-200 hover:bg-surface sm:min-h-[200px] sm:p-7"
+                className="group relative flex min-h-[168px] flex-col justify-between gap-6 bg-white p-5 transition-colors duration-200 hover:bg-surface sm:min-h-[200px] lg:p-7"
               >
                 <div className="flex items-start justify-between">
                   {icon && (
@@ -60,7 +60,7 @@ export function Services() {
                     {String(index + 1).padStart(2, '0')}
                   </span>
                 </div>
-                <span className="text-[17px] leading-tight font-semibold tracking-[-0.02em] sm:text-[19px]">{name}</span>
+                <span className="text-[17px] leading-tight font-semibold tracking-[-0.02em] md:text-[16px] lg:text-[19px]">{name}</span>
               </li>
             );
           })}

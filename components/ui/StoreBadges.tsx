@@ -49,8 +49,8 @@ export function StoreBadges({
             <Image
               src={badge.src}
               alt={badge.key === 'play' ? playAlt : appStoreAlt}
-              width={800}
-              height={238}
+              width={size === 'sm' ? 135 : 162}
+              height={size === 'sm' ? 40 : 48}
               className={size === 'sm' ? 'h-10 w-auto' : 'h-12 w-auto'}
             />
           );

@@ -74,8 +74,9 @@ export function HowItWorks() {
                 >
                   <div
                     className={cn(
-                      'grid grid-cols-[40px_minmax(0,1fr)] gap-5 transition-opacity duration-300 lg:gap-7',
-                      on ? 'lg:opacity-100' : 'lg:opacity-35',
+                      'group/step grid grid-cols-[40px_minmax(0,1fr)] gap-5 lg:gap-7',
+                      // inactive steps step back in colour, never below readable contrast
+                      on ? '' : 'lg:[&_h3]:text-ink-mute lg:[&_p]:text-ink-mute',
                     )}
                   >
                     <span
@@ -88,8 +89,8 @@ export function HowItWorks() {
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <div className="min-w-0 pt-1">
-                      <h3 className="text-[24px] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[30px]">{step.title}</h3>
-                      <p className="mt-3 max-w-[40ch] text-[17px] leading-[1.65] text-ink-soft lg:text-[18px]">{step.body}</p>
+                      <h3 className="text-[24px] leading-[1.2] font-semibold tracking-[-0.03em] transition-colors duration-300 lg:text-[30px]">{step.title}</h3>
+                      <p className="mt-3 max-w-[40ch] text-[17px] leading-[1.65] text-ink-soft transition-colors duration-300 lg:text-[18px]">{step.body}</p>
                     </div>
                   </div>
 
@@ -137,7 +138,7 @@ export function HowItWorks() {
                       type="button"
                       onClick={() => goTo(index)}
                       aria-pressed={active === index}
-                      aria-label={step.title}
+                      aria-label={`${String(index + 1).padStart(2, '0')} – ${step.title}`}
                       className={cn(
                         'h-9 min-w-9 rounded-full px-3 text-[13px] font-semibold tabular-nums transition-colors duration-200',
                         active === index ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink',

@@ -6,10 +6,10 @@ const en = {
   meta: {
     title: 'BaraLink — Trusted local workers in Guinea, a tap away',
     description:
-      'Book verified local workers in Conakry, Guinea, for repairs, cleaning, delivery and everyday home services. Workers: reach new clients and build a reputation you own.',
-    keywords: ['BaraLink', 'Guinea', 'Conakry', 'home services', 'verified workers', 'plumber', 'cleaning', 'electrician', 'delivery'],
+      'Book verified local workers in Conakry, Guinea, for plumbing, electricity, cleaning, air conditioning, moving and everyday home services. Workers: reach new clients and build a reputation you own.',
+    keywords: ['BaraLink', 'Guinea', 'Conakry', 'home services', 'verified workers', 'plumber', 'electrician', 'cleaning', 'air conditioning', 'painting', 'moving', 'mobile money'],
     ogHeadline: 'Trusted local workers, a tap away.',
-    ogSubline: 'Verified workers in Guinea for repairs, cleaning, delivery and home services.',
+    ogSubline: 'Verified workers in Guinea for repairs, cleaning, moving and home services.',
     ogPlace: 'Conakry, Guinea',
   },
   nav: {
@@ -570,10 +570,10 @@ const fr: typeof en = {
     meta: {
       title: 'BaraLink — Des travailleurs de confiance en Guinée, à portée de clic',
       description:
-        'Réservez des travailleurs vérifiés à Conakry, en Guinée, pour vos réparations, le ménage, la livraison et tous vos services à domicile. Travailleurs : trouvez de nouveaux clients et bâtissez votre réputation.',
-      keywords: ['BaraLink', 'Guinée', 'Conakry', 'services à domicile', 'travailleurs vérifiés', 'plombier', 'ménage', 'électricien', 'livraison'],
+        'Réservez des travailleurs vérifiés à Conakry, en Guinée, pour la plomberie, l’électricité, le ménage, la climatisation, le déménagement et tous vos services à domicile. Travailleurs : trouvez de nouveaux clients et bâtissez votre réputation.',
+      keywords: ['BaraLink', 'Guinée', 'Conakry', 'services à domicile', 'travailleurs vérifiés', 'plombier', 'électricien', 'ménage', 'climatisation', 'peinture', 'déménagement', 'mobile money'],
       ogHeadline: 'Des travailleurs de confiance, à portée de clic.',
-      ogSubline: 'Des travailleurs vérifiés en Guinée pour vos réparations, le ménage, la livraison et vos services à domicile.',
+      ogSubline: 'Des travailleurs vérifiés en Guinée pour vos réparations, le ménage, le déménagement et vos services à domicile.',
       ogPlace: 'Conakry, Guinée',
     },
     nav: {

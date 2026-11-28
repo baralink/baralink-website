@@ -15,7 +15,7 @@ export function FinalCta() {
     <section id="download" aria-labelledby="download-title" className="on-cobalt bg-white">
       <div className="shell pt-6 pb-16 sm:pb-24">
         <div
-          className="relative isolate grid overflow-hidden rounded-[28px] bg-[radial-gradient(80%_120%_at_0%_0%,#4d4dff_0%,#1a1ae6_45%,#0f0f9c_100%)] text-white md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:rounded-[36px]"
+          className="relative isolate grid overflow-hidden rounded-[28px] bg-[radial-gradient(80%_120%_at_0%_0%,#4d4dff_0%,#1a1ae6_45%,#0f0f9c_100%)] text-white lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] sm:rounded-[36px]"
           data-rise
         >
           <svg
@@ -69,18 +69,18 @@ export function FinalCta() {
           </div>
 
           {/* two real screens rising out of the bottom edge */}
-          <div className="relative h-[230px] min-w-0 sm:h-[280px] md:h-auto" aria-hidden="true">
+          <div className="relative h-[230px] min-w-0 sm:h-[300px] lg:h-auto" aria-hidden="true">
             <Phone
               screen="job"
               alt=""
-              sizes="(min-width: 768px) 200px, 40vw"
-              className="absolute top-[22%] left-[14%] w-[40%] max-w-[210px] md:top-[18%] md:left-[8%] md:w-[44%]"
+              sizes="(min-width: 1024px) 200px, 40vw"
+              className="absolute top-[22%] left-[14%] w-[40%] max-w-[210px] sm:left-[24%] sm:w-[26%] lg:top-[18%] lg:left-[8%] lg:w-[44%]"
             />
             <Phone
               screen="home"
               alt=""
-              sizes="(min-width: 768px) 220px, 44vw"
-              className="absolute top-[8%] right-[12%] z-10 w-[44%] max-w-[230px] md:top-[9%] md:right-[8%] md:w-[48%]"
+              sizes="(min-width: 1024px) 220px, 44vw"
+              className="absolute top-[8%] right-[12%] z-10 w-[44%] max-w-[230px] sm:right-[24%] sm:w-[28%] lg:top-[9%] lg:right-[8%] lg:w-[48%]"
             />
           </div>
         </div>
