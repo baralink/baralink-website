@@ -33,7 +33,7 @@ export function buttonClass({
   className?: string;
 } = {}) {
   return cn(
-    'inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors duration-200',
+    'inline-flex items-center justify-center gap-2 rounded-full font-semibold tracking-[-0.01em] transition-colors duration-200',
     'disabled:cursor-not-allowed disabled:opacity-60',
     VARIANTS[variant],
     SIZES[size],

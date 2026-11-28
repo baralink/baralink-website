@@ -15,6 +15,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { SITE_URL, alternatesFor, hasLocale } from "@/lib/i18n/locales";
 import { PHONES, SOCIAL_LINKS } from "@/lib/contact";
+import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/analytics";
 
 export async function generateMetadata({ params }: PageProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
@@ -38,7 +39,14 @@ function structuredData(lang: "fr" | "en") {
         "@id": organization,
         name: "BaraLink",
         url: SITE_URL,
-        logo: `${SITE_URL}/logos/BaraLink-Logo-white.png`,
+        // square, opaque app icon: what search engines show next to the brand
+        logo: {
+          "@type": "ImageObject",
+          url: `${SITE_URL}/assets/baralink-icons/ios/ios-appstore-1024.png`,
+          width: 1024,
+          height: 1024,
+        },
+        image: `${SITE_URL}/assets/baralink-icons/ios/ios-appstore-1024.png`,
         description: meta.description,
         sameAs: Object.values(SOCIAL_LINKS),
         areaServed: { "@type": "Country", name: "Guinea", identifier: "GN" },
@@ -55,6 +63,28 @@ function structuredData(lang: "fr" | "en") {
           areaServed: "GN",
           availableLanguage: ["French", "English"],
         })),
+      },
+      {
+        "@type": "MobileApplication",
+        "@id": `${SITE_URL}/#app`,
+        name: "BaraLink",
+        operatingSystem: "Android, iOS",
+        applicationCategory: "LifestyleApplication",
+        description: meta.description,
+        image: `${SITE_URL}/assets/baralink-icons/ios/ios-appstore-1024.png`,
+        screenshot: [
+          "01-c-home",
+          "02-c-job",
+          "03-c-applicants-quote",
+          "05-c-chat",
+          "06-w-applications",
+        ].map((name) => `${SITE_URL}/assets/baralink-app-store-screenshots/${name}.png`),
+        inLanguage: ["fr", "en"],
+        countriesSupported: "GN",
+        publisher: { "@id": organization },
+        ...(PLAY_STORE_URL || APP_STORE_URL
+          ? { downloadUrl: [PLAY_STORE_URL, APP_STORE_URL].filter(Boolean) }
+          : {}),
       },
       {
         "@type": "WebSite",
@@ -89,8 +119,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Header />
       <main>
         <Hero />
-        <HowItWorks />
         <Services />
+        <HowItWorks />
         <Audiences />
         <Payment />
         <About />

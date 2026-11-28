@@ -501,6 +501,12 @@ export function Footer() {
             transition: none;
           }
         }
+
+        /* share the page container so every section starts on the same line */
+        .bl-footer__shell {
+          width: min(100%, var(--container));
+          padding-inline: var(--gutter);
+        }
       `}</style>
     </footer>
   );
