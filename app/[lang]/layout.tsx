@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Instrument_Sans } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
@@ -22,6 +22,11 @@ export function generateStaticParams() {
   return LOCALES.map((lang) => ({ lang }));
 }
 
+// Colours the browser bar on phones in the brand cobalt.
+export const viewport: Viewport = {
+  themeColor: "#1a1ae6",
+};
+
 export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Promise<Metadata> {
   const { lang } = await params;
   if (!hasLocale(lang)) return {};
@@ -31,6 +36,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
     title: { default: meta.title, template: `%s | BaraLink` },
     description: meta.description,
     applicationName: "BaraLink",
+    appleWebApp: { title: "BaraLink", capable: true, statusBarStyle: "default" },
     keywords: meta.keywords,
     alternates: alternatesFor(lang),
     openGraph: {

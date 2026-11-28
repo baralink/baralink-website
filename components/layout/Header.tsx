@@ -32,7 +32,7 @@ function useActiveSection() {
   return active;
 }
 
-function LanguageSwitcher({ label, className }: { label: string; className?: string }) {
+function LanguageSwitcher({ label, className, tone = 'light' }: { label: string; className?: string; tone?: 'light' | 'dark' }) {
   const { locale, setLocale } = useI18n();
   const options: Locale[] = ['fr', 'en'];
   return (
@@ -40,7 +40,7 @@ function LanguageSwitcher({ label, className }: { label: string; className?: str
       {options.map((option, index) => (
         <span key={option} className="inline-flex items-center">
           {index > 0 && (
-            <span aria-hidden="true" className="t-small text-white/20">
+            <span aria-hidden="true" className={cn('t-small', tone === 'dark' ? 'text-white/20' : 'text-ink/20')}>
               /
             </span>
           )}
@@ -50,7 +50,13 @@ function LanguageSwitcher({ label, className }: { label: string; className?: str
             aria-pressed={locale === option}
             className={cn(
               't-small inline-flex min-h-10 items-center px-2 font-semibold uppercase transition-colors duration-200',
-              locale === option ? 'text-white' : 'text-white/70 hover:text-white',
+              tone === 'dark'
+                ? locale === option
+                  ? 'text-white'
+                  : 'text-white/70 hover:text-white'
+                : locale === option
+                  ? 'text-ink'
+                  : 'text-ink-mute hover:text-ink',
             )}
           >
             {option}
@@ -75,24 +81,22 @@ function HeaderAction({
   onClick?: () => void;
 }) {
   return (
-    <span className={cn('on-accent inline-flex', full && 'w-full')}>
-      <a
-        href={href}
-        onClick={onClick}
-        data-analytics="download_click"
-        data-store="any"
-        data-placement={placement}
-        className={cn(
-          'inline-flex min-h-12 items-center gap-3 rounded-full bg-accent pl-6 pr-1.5 text-[15px] font-semibold text-ink transition-colors duration-200 hover:bg-accent-dark',
-          full ? 'w-full justify-between' : '',
-        )}
-      >
-        <span>{label}</span>
-        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ink text-white">
-          <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-        </span>
-      </a>
-    </span>
+    <a
+      href={href}
+      onClick={onClick}
+      data-analytics="download_click"
+      data-store="any"
+      data-placement={placement}
+      className={cn(
+        'btn',
+        placement === 'menu' ? 'btn--accent' : 'btn--dark',
+        placement === 'header' && '!min-h-10 !px-4 !text-[14px]',
+        full && 'w-full !justify-between',
+      )}
+    >
+      <span>{label}</span>
+      <ArrowUpRight className="btn__arrow h-4 w-4" aria-hidden="true" />
+    </a>
   );
 }
 
@@ -118,23 +122,24 @@ export default function Header() {
 
   return (
     <div className="sticky top-0 z-50">
-      <header className="on-cobalt bg-primary text-white">
+      <header className="border-b border-ink/[0.07] bg-white/80 text-ink backdrop-blur-xl backdrop-saturate-150 supports-[not(backdrop-filter:blur(1px))]:bg-white">
         <div className="shell">
-          <div className="relative flex h-[72px] items-center justify-between gap-6 xl:h-[84px]">
+          <div className="relative flex h-16 items-center justify-between gap-6 xl:h-[72px]">
             <Link href={onHome('#home')} className="flex shrink-0 items-center" aria-label="BaraLink">
               <Image
                 src="/logos/baralink-wordmark.png"
                 alt=""
                 width={1200}
                 height={331}
-                priority
-                className="h-7 w-auto brightness-0 invert md:h-8 lg:h-9"
+                preload
+                sizes="130px"
+                className="h-[26px] w-auto md:h-7"
               />
             </Link>
 
             <nav
               aria-label={t.nav.menu}
-              className="absolute top-1/2 left-1/2 hidden w-max -translate-x-1/2 -translate-y-1/2 items-center rounded-full bg-white/10 p-1 whitespace-nowrap ring-1 ring-white/15 xl:flex"
+              className="absolute top-1/2 left-1/2 hidden w-max -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap xl:flex"
             >
               {navigation.map((link) => (
                 <Link
@@ -142,8 +147,8 @@ export default function Header() {
                   href={onHome(`#${link.id}`)}
                   aria-current={isActive(link.id) ? 'true' : undefined}
                   className={cn(
-                    't-small rounded-full px-2.5 py-2.5 leading-5 font-medium transition-colors duration-200',
-                    isActive(link.id) ? 'text-white' : 'text-white/70 hover:text-white',
+                    'rounded-full px-3 py-2 text-[14px] leading-5 font-medium tracking-[-0.01em] transition-colors duration-200',
+                    isActive(link.id) ? 'bg-ink/[0.05] text-ink' : 'text-ink-soft hover:text-ink',
                   )}
                 >
                   {link.name}
@@ -163,7 +168,7 @@ export default function Header() {
                 onClick={() => setMenuOpen(true)}
                 aria-label={t.nav.menu}
                 aria-haspopup="dialog"
-                className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors duration-200 hover:bg-white/10 xl:hidden"
+                className="-mr-2 inline-flex h-11 w-11 items-center justify-center rounded-full text-ink transition-colors duration-200 hover:bg-ink/5 xl:hidden"
               >
                 <Menu className="h-6 w-6" aria-hidden="true" />
               </button>
@@ -207,7 +212,7 @@ export default function Header() {
         </nav>
 
         <div className="mt-6">
-          <LanguageSwitcher label={t.nav.language} />
+          <LanguageSwitcher label={t.nav.language} tone="dark" />
         </div>
 
         <div className="mt-6">

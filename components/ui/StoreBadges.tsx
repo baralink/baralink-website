@@ -26,6 +26,8 @@ export function StoreBadges({
   appStoreAlt,
   soon,
   tone = 'dark',
+  size = 'md',
+  align = 'start',
   className,
 }: {
   placement: string;
@@ -33,13 +35,15 @@ export function StoreBadges({
   appStoreAlt: string;
   soon?: string;
   tone?: 'dark' | 'light';
+  size?: 'sm' | 'md';
+  align?: 'start' | 'center';
   className?: string;
 }) {
   const live = BADGES.some((badge) => Boolean(badge.href));
 
   return (
     <div className={className}>
-      <ul className="flex flex-wrap items-center gap-3">
+      <ul className={cn('flex flex-wrap items-center gap-3', align === 'center' && 'justify-center')}>
         {BADGES.map((badge) => {
           const image = (
             <Image
@@ -47,7 +51,7 @@ export function StoreBadges({
               alt={badge.key === 'play' ? playAlt : appStoreAlt}
               width={800}
               height={238}
-              className="h-12 w-auto"
+              className={size === 'sm' ? 'h-10 w-auto' : 'h-12 w-auto'}
             />
           );
           return (
@@ -70,7 +74,15 @@ export function StoreBadges({
         })}
       </ul>
       {!live && soon ? (
-        <p className={cn('t-ui mt-4 max-w-[42ch]', tone === 'dark' ? 'text-white/75' : 'text-ink-soft')}>{soon}</p>
+        <p
+          className={cn(
+            't-ui mt-4 max-w-[42ch]',
+            align === 'center' && 'mx-auto text-center',
+            tone === 'dark' ? 'text-white/75' : 'text-ink-soft',
+          )}
+        >
+          {soon}
+        </p>
       ) : null}
     </div>
   );

@@ -5,6 +5,8 @@ import { ArrowLeft, BadgeCheck, ChevronRight, ShieldCheck, Smartphone } from 'lu
 import { useI18n } from '@/lib/i18n/I18nProvider';
 import { StoreBadges } from '@/components/ui/StoreBadges';
 import { buttonClass } from '@/components/ui/Button';
+import { Phone } from '@/components/ui/Phone';
+import { AppIcon } from '@/components/ui/AppIcon';
 
 export function SharedJobContent({ jobId }: { jobId: string }) {
   const { t, href } = useI18n();
@@ -23,7 +25,9 @@ export function SharedJobContent({ jobId }: { jobId: string }) {
         </span>
       </nav>
 
-      <div className="mt-10 max-w-[62ch]">
+      <div className="mt-10 grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.7fr)] lg:gap-20">
+      <div className="min-w-0">
+      <div className="max-w-[62ch]">
         <h1 className="t-h2">
           {s.titlePrefix}
           {jobId}
@@ -58,7 +62,10 @@ export function SharedJobContent({ jobId }: { jobId: string }) {
       </div>
 
       <div className="mt-16">
-        <h2 className="t-lead font-semibold">{s.downloadPrompt}</h2>
+        <div className="flex items-center gap-4">
+          <AppIcon size={56} alt="" />
+          <h2 className="t-lead font-semibold">{s.downloadPrompt}</h2>
+        </div>
         <div className="mt-5">
           <StoreBadges
             placement="shared_job"
@@ -78,6 +85,18 @@ export function SharedJobContent({ jobId }: { jobId: string }) {
           </li>
         ))}
       </ul>
+      </div>
+
+      <div className="relative mx-auto w-full max-w-[420px] overflow-hidden rounded-[32px] bg-[radial-gradient(110%_75%_at_50%_0%,#4d4dff_0%,#1a1ae6_48%,#1111a8_100%)] px-10 pt-10 lg:sticky lg:top-28">
+        <Phone
+          screen="workerJob"
+          alt={t.screens.workerJob}
+          sizes="(min-width: 1024px) 300px, 70vw"
+          eager
+          className="mx-auto -mb-[30%] w-full max-w-[300px]"
+        />
+      </div>
+      </div>
     </section>
   );
 }

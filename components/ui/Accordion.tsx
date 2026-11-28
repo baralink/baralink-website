@@ -1,6 +1,6 @@
 'use client';
 
-import { ChevronDown } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 /**
  * Answers that open in place, built on <details>: keyboard and screen-reader support come
@@ -14,18 +14,22 @@ export function Accordion({
   className?: string;
 }) {
   return (
-    <ul className={`accordion ${className}`}>
+    <ul className={`border-t border-line ${className}`}>
       {items.map((item) => (
-        <li key={item.q}>
+        <li key={item.q} className="border-b border-line">
           <details className="group">
-            <summary className="flex cursor-pointer items-start justify-between gap-6 px-1 py-5 transition-colors duration-200 hover:text-primary">
-              <h3 className="t-lead max-w-[46ch] font-medium">{item.q}</h3>
-              <ChevronDown
-                className="mt-1 h-5 w-5 shrink-0 text-ink-soft transition-transform duration-200 group-open:rotate-180"
+            <summary className="flex cursor-pointer items-center justify-between gap-6 py-6 transition-colors duration-200 hover:text-primary">
+              <h3 className="max-w-[46ch] text-[18px] leading-snug font-semibold tracking-[-0.02em] sm:text-[20px]">
+                {item.q}
+              </h3>
+              <span
                 aria-hidden="true"
-              />
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full ring-1 ring-line transition-[transform,background-color,color] duration-200 group-open:rotate-45 group-open:bg-ink group-open:text-white group-open:ring-ink"
+              >
+                <Plus className="h-4 w-4" />
+              </span>
             </summary>
-            <p className="max-w-[62ch] px-1 pb-6 t-body text-ink-soft">{item.a}</p>
+            <p className="max-w-[62ch] pr-14 pb-7 text-[17px] leading-[1.7] text-ink-soft">{item.a}</p>
           </details>
         </li>
       ))}

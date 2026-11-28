@@ -79,7 +79,7 @@ export function Sheet({
         aria-modal="true"
         aria-labelledby={labelledBy}
         className={cn(
-          'on-cobalt absolute inset-y-0 flex w-[min(92vw,400px)] flex-col overflow-y-auto bg-primary px-6 py-6 text-white',
+          'on-cobalt absolute inset-y-0 flex w-[min(92vw,400px)] flex-col overflow-y-auto bg-night px-6 py-6 text-white',
           side === 'right' ? 'right-0' : 'left-0',
         )}
       >

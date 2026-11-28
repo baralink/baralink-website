@@ -1,273 +1,157 @@
 'use client';
 
-import Image from 'next/image';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '@/lib/i18n/I18nProvider';
+import { Phone } from '@/components/ui/Phone';
+import type { ScreenKey } from '@/lib/screens';
+import { cn } from '@/lib/utils';
 
+/** The real screen that matches each step, in order. */
+const STEP_SCREENS: ScreenKey[] = ['home', 'quote', 'chat', 'myJobs'];
+
+/**
+ * A product tour: the steps scroll normally while, on large screens, one phone stays in view and
+ * shows the real screen of the step being read. Nothing moves on its own; on phones each step
+ * simply carries its own screen.
+ */
 export function HowItWorks() {
   const { t } = useI18n();
+  const [active, setActive] = useState(0);
+  const steps = useRef<Array<HTMLLIElement | null>>([]);
+
+  useEffect(() => {
+    const elements = steps.current.filter(Boolean) as HTMLLIElement[];
+    if (!elements.length || !('IntersectionObserver' in window)) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.step));
+        }
+      },
+      { rootMargin: '-48% 0px -48% 0px' },
+    );
+    elements.forEach((element) => observer.observe(element));
+    return () => observer.disconnect();
+  }, []);
+
+  const goTo = (index: number) => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    steps.current[index]?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    setActive(index);
+  };
 
   return (
-    <section
-      id="how-it-works"
-      aria-labelledby="how-title"
-      className="bl-how"
-    >
-      <div className="bl-how__shell">
-        <div className="bl-how__header">
-          <div>
-            <span className="bl-how__accent" aria-hidden="true" />
-
-            <h2 id="how-title" className="bl-how__heading">
+    <section id="how-it-works" aria-labelledby="how-title" className="border-y border-line bg-surface">
+      <div className="shell section">
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-16">
+          <div data-rise>
+            <span className="kicker">{t.how.label}</span>
+            <h2 id="how-title" className="t-h2 max-w-[17ch]">
               {t.how.heading}
             </h2>
           </div>
-
-          <p className="bl-how__intro">{t.how.intro}</p>
+          <p className="t-sub max-w-[44ch] lg:pb-1.5" data-rise>
+            {t.how.intro}
+          </p>
         </div>
 
-        <div className="bl-how__layout">
-          <ol className="bl-how__steps" role="list">
-            {t.how.steps.map((step, index) => (
-              <li key={`${index}-${step.title}`} className="bl-how__step">
-                <span className="bl-how__number" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
+        <div className="mt-14 lg:mt-6 lg:grid lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-16 xl:gap-24">
+          <div className="relative">
+          {/* progress rail */}
+          <span aria-hidden="true" className="absolute top-0 bottom-0 left-[19px] hidden w-px bg-line lg:block" />
+          <ol className="relative grid gap-16 lg:gap-0">
+            {t.how.steps.map((step, index) => {
+              const screen = STEP_SCREENS[index] ?? 'home';
+              const on = active === index;
+              return (
+                <li
+                  key={step.title}
+                  ref={(element) => {
+                    steps.current[index] = element;
+                  }}
+                  data-step={index}
+                  className="relative lg:flex lg:min-h-[62vh] lg:items-center"
+                >
+                  <div
+                    className={cn(
+                      'grid grid-cols-[40px_minmax(0,1fr)] gap-5 transition-opacity duration-300 lg:gap-7',
+                      on ? 'lg:opacity-100' : 'lg:opacity-35',
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'relative z-10 flex h-10 w-10 items-center justify-center rounded-full text-[14px] font-semibold tabular-nums transition-colors duration-300',
+                        on ? 'bg-primary text-white shadow-[0_6px_16px_-6px_rgb(26_26_230/60%)]' : 'bg-white text-ink ring-1 ring-line',
+                      )}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <div className="min-w-0 pt-1">
+                      <h3 className="text-[24px] leading-[1.2] font-semibold tracking-[-0.03em] lg:text-[30px]">{step.title}</h3>
+                      <p className="mt-3 max-w-[40ch] text-[17px] leading-[1.65] text-ink-soft lg:text-[18px]">{step.body}</p>
+                    </div>
+                  </div>
 
-                <div className="bl-how__step-content">
-                  <h3 className="bl-how__step-title">
-                    {step.title.replace(/^\s*\d+[.)]\s*/, '')}
-                  </h3>
-
-                  <p className="bl-how__step-body">{step.body}</p>
-                </div>
-              </li>
-            ))}
+                  {/* phones and tablets: each step shows its own screen */}
+                  <div className="mt-8 overflow-hidden rounded-[28px] bg-[radial-gradient(90%_70%_at_50%_0%,#ffffff_0%,#e9ecfd_100%)] px-6 pt-8 ring-1 ring-line lg:hidden">
+                    <Phone
+                      screen={screen}
+                      alt={t.screens[screen]}
+                      sizes="(min-width: 640px) 300px, 64vw"
+                      className="mx-auto -mb-[38%] w-[68%] max-w-[300px]"
+                    />
+                  </div>
+                </li>
+              );
+            })}
           </ol>
+          </div>
 
-          <figure className="bl-how__media">
-            <Image
-              src="/logos/bg.png"
-              alt={t.how.photoAlt}
-              fill
-              sizes="(min-width: 1280px) 550px, (min-width: 1024px) 46vw, 100vw"
-              style={{
-                objectFit: 'cover',
-                objectPosition: 'center',
-              }}
-            />
-          </figure>
+          {/* large screens: one phone that follows the reader */}
+          <div className="hidden lg:block">
+            <div className="sticky top-[88px] flex h-[calc(100vh-112px)] max-h-[760px] min-h-[600px] items-center">
+              <div className="relative h-full w-full overflow-hidden rounded-[36px] bg-[radial-gradient(80%_60%_at_50%_0%,#ffffff_0%,#e9ecfd_100%)] ring-1 ring-line">
+                {STEP_SCREENS.map((screen, index) => (
+                  <Phone
+                    key={screen}
+                    screen={screen}
+                    alt={active === index ? t.screens[screen] : ''}
+                    sizes="320px"
+                    className={cn(
+                      'absolute top-[9%] left-1/2 w-[min(320px,52%)] -translate-x-1/2 transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                      active === index ? 'translate-y-0 opacity-100' : index < active ? '-translate-y-6 opacity-0' : 'translate-y-6 opacity-0',
+                    )}
+                    style={{ zIndex: active === index ? 2 : 1 }}
+                  />
+                ))}
+
+                <div
+                  className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-1 rounded-full bg-white/85 p-1 shadow-[var(--shadow-card)] backdrop-blur"
+                  role="group"
+                  aria-label={t.how.label}
+                >
+                  {t.how.steps.map((step, index) => (
+                    <button
+                      key={step.title}
+                      type="button"
+                      onClick={() => goTo(index)}
+                      aria-pressed={active === index}
+                      aria-label={step.title}
+                      className={cn(
+                        'h-9 min-w-9 rounded-full px-3 text-[13px] font-semibold tabular-nums transition-colors duration-200',
+                        active === index ? 'bg-ink text-white' : 'text-ink-soft hover:text-ink',
+                      )}
+                    >
+                      {String(index + 1).padStart(2, '0')}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-
-      <style jsx>{`
-        .bl-how {
-          scroll-margin-top: 96px;
-          background: #fff;
-          color: #0f172a;
-        }
-
-        .bl-how__shell {
-          width: min(100%, 1280px);
-          margin-inline: auto;
-          padding: 64px 24px 72px;
-        }
-
-        .bl-how__header {
-          display: grid;
-          gap: 24px;
-          margin-bottom: 36px;
-        }
-
-        .bl-how__accent {
-          display: block;
-          width: 44px;
-          height: 4px;
-          margin-bottom: 22px;
-          border-radius: 2px;
-          background: var(--color-accent, #f5c518);
-        }
-
-        .bl-how__heading {
-          max-width: 19ch;
-          margin: 0;
-          font-size: clamp(2.125rem, 4.2vw, 3.5rem);
-          font-weight: 600;
-          line-height: 1.08;
-          letter-spacing: -0.045em;
-          text-wrap: balance;
-        }
-
-        .bl-how__intro {
-          max-width: 46ch;
-          margin: 0;
-          color: #526074;
-          font-size: 17px;
-          line-height: 1.75;
-          text-wrap: pretty;
-        }
-
-        .bl-how__layout {
-          display: grid;
-          grid-template-areas:
-            'steps'
-            'media';
-          gap: 36px;
-          align-items: stretch;
-        }
-
-        .bl-how__steps {
-          grid-area: steps;
-          display: grid;
-          margin: 0;
-          padding: 0;
-          list-style: none;
-        }
-
-        .bl-how__step {
-          display: grid;
-          grid-template-columns: 44px minmax(0, 1fr);
-          align-content: center;
-          gap: 18px;
-          padding: 26px 0;
-          border-top: 1px solid #e5e9f0;
-        }
-
-        .bl-how__step:last-child {
-          border-bottom: 1px solid #e5e9f0;
-        }
-
-        .bl-how__number {
-          display: block;
-          padding-top: 1px;
-          color: var(--color-primary, #1a1ae6);
-          font-size: 34px;
-          font-weight: 500;
-          line-height: 1;
-          letter-spacing: -0.06em;
-          font-variant-numeric: tabular-nums;
-        }
-
-        .bl-how__step-content {
-          min-width: 0;
-        }
-
-        .bl-how__step-title {
-          margin: 0;
-          color: #0f172a;
-          font-size: 21px;
-          font-weight: 600;
-          line-height: 1.3;
-          letter-spacing: -0.025em;
-          text-wrap: pretty;
-        }
-
-        .bl-how__step-body {
-          max-width: 46ch;
-          margin: 10px 0 0;
-          color: #526074;
-          font-size: 16px;
-          line-height: 1.75;
-          text-wrap: pretty;
-        }
-
-        .bl-how__media {
-          grid-area: media;
-          position: relative;
-          min-width: 0;
-          aspect-ratio: 5 / 4;
-          margin: 0;
-          overflow: hidden;
-          border-radius: 24px;
-          background: #eef1f6;
-        }
-
-        @media (min-width: 640px) {
-          .bl-how__shell {
-            padding: 80px 36px;
-          }
-
-          .bl-how__header {
-            margin-bottom: 44px;
-          }
-
-          .bl-how__step {
-            grid-template-columns: 62px minmax(0, 1fr);
-            gap: 24px;
-            padding-block: 30px;
-          }
-
-          .bl-how__number {
-            font-size: 44px;
-          }
-
-          .bl-how__step-title {
-            font-size: 23px;
-          }
-
-          .bl-how__media {
-            aspect-ratio: 16 / 10;
-            border-radius: 28px;
-          }
-        }
-
-        @media (min-width: 1024px) {
-          .bl-how__shell {
-            padding-block: 96px;
-          }
-
-          .bl-how__header {
-            grid-template-columns:
-              minmax(0, 1.1fr)
-              minmax(0, 0.9fr);
-            align-items: end;
-            gap: 64px;
-            margin-bottom: 52px;
-          }
-
-          .bl-how__intro {
-            padding-bottom: 4px;
-            font-size: 18px;
-          }
-
-          .bl-how__layout {
-            grid-template-columns:
-              minmax(0, 0.95fr)
-              minmax(0, 1.05fr);
-            grid-template-areas: 'media steps';
-            gap: 64px;
-          }
-
-          .bl-how__media {
-            min-height: 470px;
-            aspect-ratio: auto;
-          }
-
-          .bl-how__step {
-            grid-template-columns: 66px minmax(0, 1fr);
-            gap: 24px;
-            padding-block: 32px;
-          }
-
-          .bl-how__number {
-            font-size: 48px;
-          }
-
-          .bl-how__step-title {
-            font-size: 25px;
-          }
-
-          .bl-how__step-body {
-            margin-top: 12px;
-            font-size: 17px;
-          }
-        }
-
-        @media (min-width: 1280px) {
-          .bl-how__layout {
-            gap: 80px;
-          }
-        }
-      `}</style>
     </section>
   );
 }

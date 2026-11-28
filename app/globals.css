@@ -14,17 +14,26 @@
   --color-accent-dark: #d4a900;
 
   --color-ink: #0f172a;
-  --color-ink-soft: #454b60;
+  --color-ink-soft: #4a5168;
+  --color-ink-mute: #6b7189;
   --color-tile: #eef1fd;
+  --color-night: #0b1232;
+  --color-night-2: #121a42;
+  --color-line: #e7e9f1;
+  --color-surface: #f7f8fc;
   --foreground: #0f172a;
+
+  /* elevation: hairline + two soft layers, tinted with the brand night */
+  --shadow-card: 0 0 0 1px rgb(15 23 42 / 6%), 0 1px 2px rgb(11 18 50 / 6%), 0 12px 32px -12px rgb(11 18 50 / 18%);
+  --shadow-float: 0 0 0 1px rgb(15 23 42 / 6%), 0 8px 16px -8px rgb(11 18 50 / 16%), 0 32px 64px -20px rgb(11 18 50 / 34%);
 
   /* one label step, one type scale — no stray sizes */
   --fs-small: 13px;
   --fs-ui: 15px;
   --fs-body: 17px;
   --fs-lead: 20px;
-  --fs-h2: clamp(1.75rem, 3.4vw, 2.75rem);
-  --fs-display: clamp(2.4rem, 5.2vw, 4.75rem);
+  --fs-h2: clamp(2rem, 4vw, 3.25rem);
+  --fs-display: clamp(2.6rem, 6.2vw, 5.25rem);
 
   /* three radii: control, image, panel */
   --r-control: 12px;
@@ -62,6 +71,11 @@
   --color-ink: var(--color-ink);
   --color-ink-soft: var(--color-ink-soft);
   --color-tile: var(--color-tile);
+  --color-ink-mute: var(--color-ink-mute);
+  --color-night: var(--color-night);
+  --color-night-2: var(--color-night-2);
+  --color-line: var(--color-line);
+  --color-surface: var(--color-surface);
 }
 
 * {
@@ -95,7 +109,7 @@ body {
 h1,
 h2,
 h3 {
-  letter-spacing: -0.03em;
+  letter-spacing: -0.035em;
   line-height: 1.05;
   text-wrap: balance;
 }
@@ -155,16 +169,45 @@ h3 {
 
 .t-h2 {
   font-size: var(--fs-h2);
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  line-height: 1.04;
+  letter-spacing: -0.042em;
   font-weight: 600;
 }
 
 .t-display {
   font-size: var(--fs-display);
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  line-height: 0.98;
+  letter-spacing: -0.05em;
   font-weight: 600;
+}
+
+/* the small coloured line above a section heading: plain text, never a pill */
+.kicker {
+  display: block;
+  margin-bottom: 18px;
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
+}
+
+.on-night .kicker {
+  color: var(--color-accent);
+}
+
+.t-sub {
+  color: var(--color-ink-soft);
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: -0.011em;
+  text-wrap: pretty;
+}
+
+@media (min-width: 1024px) {
+  .t-sub {
+    font-size: 19px;
+  }
 }
 
 /* free-standing mission sentence: reads as a statement, never as a headline */
@@ -185,6 +228,239 @@ h3 {
   position: relative;
   border-radius: var(--r-image);
   overflow: hidden;
+}
+
+@layer components {
+/* ---- buttons ----------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background-color 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .btn:hover svg.btn__arrow {
+    transform: translateX(2px);
+  }
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 1px 2px rgb(11 18 50 / 20%), 0 8px 20px -8px rgb(26 26 230 / 55%);
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--dark {
+  background: var(--color-ink);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 1px 2px rgb(11 18 50 / 20%);
+}
+
+.btn--dark:hover {
+  background: #1e2740;
+}
+
+.btn--accent {
+  background: var(--color-accent);
+  color: var(--color-ink);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 35%), 0 8px 20px -10px rgb(245 197 24 / 60%);
+}
+
+.btn--accent:hover {
+  background: #ffd43b;
+}
+
+.btn--ghost {
+  background: #fff;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--color-line), 0 1px 2px rgb(11 18 50 / 5%);
+}
+
+.btn--ghost:hover {
+  box-shadow: inset 0 0 0 1px #cfd3e2, 0 1px 2px rgb(11 18 50 / 8%);
+}
+
+.btn--glass {
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 22%);
+}
+
+.btn--glass:hover {
+  background: rgb(255 255 255 / 16%);
+}
+
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.link-arrow svg {
+  transition: transform 180ms ease;
+}
+
+@media (hover: hover) {
+  .link-arrow:hover {
+    color: var(--color-primary);
+  }
+
+  .link-arrow:hover svg {
+    transform: translateX(3px);
+  }
+}
+
+/* ---- device frame around the real app screenshots ----------------------- */
+.device {
+  container-type: inline-size;
+  width: 100%;
+}
+
+.device__frame {
+  position: relative;
+  padding: 2.8cqw;
+  border-radius: 15.5cqw;
+  background: linear-gradient(150deg, #3a3e4c 0%, #15171f 38%, #0d0e14 62%, #2a2d38 100%);
+  box-shadow:
+    inset 0 0 0 0.45cqw #4a4e5d,
+    inset 0 0 0 0.9cqw #08090d,
+    0 2px 4px rgb(11 18 50 / 18%),
+    0 24px 48px -16px rgb(11 18 50 / 38%),
+    0 60px 100px -40px rgb(11 18 50 / 45%);
+}
+
+/* side buttons */
+.device__frame::before,
+.device__frame::after {
+  content: '';
+  position: absolute;
+  width: 0.9cqw;
+  border-radius: 1cqw;
+  background: linear-gradient(90deg, #2a2d38, #15171f);
+}
+
+.device__frame::before {
+  top: 20%;
+  left: -0.7cqw;
+  height: 7%;
+  box-shadow: 0 9cqw 0 #1d2029, 0 22cqw 0 #1d2029;
+}
+
+.device__frame::after {
+  top: 28%;
+  right: -0.7cqw;
+  height: 12%;
+}
+
+.device__screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12.8cqw;
+  background: #f5f6fa;
+  /* keeps the rounded clip crisp in Safari during transforms */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.device__screen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- excerpts: real UI cut from the screenshots, floating over a composition ---- */
+.excerpt {
+  overflow: hidden;
+  background: #fff;
+  box-shadow: var(--shadow-float);
+}
+
+.excerpt img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.excerpt--quote {
+  border-radius: 4.2% / 4.35%;
+}
+
+.excerpt--momo {
+  border-radius: 5.5% / 8.25%;
+}
+
+.excerpt--chat {
+  border-radius: 22px;
+}
+
+/* ---- check list used by the audience sections --------------------------- */
+.checks {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+.checks__mark {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.on-night .checks__mark {
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
 }
 
 /* ---- forms (inputs and selects keep their own lines) -------------------- */
@@ -253,7 +529,7 @@ summary::-webkit-details-marker {
 @media (prefers-reduced-motion: no-preference) {
   .js [data-rise] {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
     transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
     transition-delay: var(--rise-delay, 0ms);
   }
@@ -266,6 +542,24 @@ summary::-webkit-details-marker {
   /* the one moving picture: a single settle on the hero, never a loop */
   .js .settle {
     animation: settle 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .enter {
+    animation: enter 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -282,6 +576,7 @@ summary::-webkit-details-marker {
 
 @media (prefers-reduced-motion: reduce) {
   [data-rise],
+  .enter,
   .settle {
     opacity: 1 !important;
     transform: none !important;

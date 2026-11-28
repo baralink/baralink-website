@@ -23,7 +23,7 @@ export function Contact() {
       <div className="bl-contact__shell">
         <div className="bl-contact__layout">
           <div className="bl-contact__details">
-            <span className="bl-contact__accent" aria-hidden="true" />
+            <span className="kicker">{t.contact.eyebrow}</span>
 
             <h2 id="contact-title" className="bl-contact__heading">
               {t.contact.heading}
@@ -128,9 +128,9 @@ export function Contact() {
       <style jsx>{`
         .bl-contact {
           scroll-margin-top: 96px;
-          background: #f7f8fb;
+          background: var(--color-surface, #f7f8fc);
           color: #0f172a;
-          border-top: 1px solid #edf0f5;
+          border-top: 1px solid var(--color-line, #e7e9f1);
         }
 
         .bl-contact__shell {
@@ -395,6 +395,12 @@ export function Contact() {
           .bl-contact__link:hover :global(svg) {
             transform: none;
           }
+        }
+
+        /* share the page container so every section starts on the same line */
+        .bl-contact__shell {
+          width: min(100%, var(--container));
+          padding-inline: var(--gutter);
         }
       `}</style>
     </section>
