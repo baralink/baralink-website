@@ -22,7 +22,7 @@ export function Hero() {
 
       <div className="shell grid items-center gap-14 pt-12 pb-14 md:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.04fr)] lg:gap-10 lg:pt-20 lg:pb-20 xl:gap-16">
         <div className="min-w-0">
-          <h1 id="hero-title" className="enter max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.875rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-ink" style={enterDelay(0)}>
+          <h1 id="hero-title" className="enter max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.875rem)] leading-[1.06] font-semibold tracking-[-0.035em] text-ink" style={enterDelay(0)}>
             {t.hero.titleLine1} <span className="block text-primary">{t.hero.titleLine2}</span>
           </h1>
 
@@ -55,7 +55,6 @@ export function Hero() {
                 <span className="text-ink-mute">{t.hero.stores}</span>
               </p>
             </div>
-            <span aria-hidden="true" className="hidden h-8 w-px bg-line sm:block" />
             <StoreBadges placement="hero" size="sm" playAlt={t.stores.play} appStoreAlt={t.stores.appStore} />
           </div>
         </div>

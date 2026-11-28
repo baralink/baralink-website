@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Instrument_Sans } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/I18nProvider";
 import { dictionaries } from "@/lib/i18n/dictionaries";
 import { LOCALES, SITE_URL, alternatesFor, hasLocale } from "@/lib/i18n/locales";
@@ -9,8 +9,11 @@ import { Invitation } from "@/components/analytics/Invitation";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import "../globals.css";
 
-const instrumentSans = Instrument_Sans({
-  variable: "--font-instrument-sans",
+// Poppins, the typeface of the BaraLink app. It is not a variable font, so only the weights the
+// site uses are loaded: 400 body, 500 labels, 600 headings and buttons.
+const poppins = Poppins({
+  weight: ["400", "500", "600"],
+  variable: "--font-poppins",
   subsets: ["latin"],
   display: "swap",
 });
@@ -57,7 +60,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
   return (
-    <html lang={lang} suppressHydrationWarning className={`${instrumentSans.variable} h-full antialiased`}>
+    <html lang={lang} suppressHydrationWarning className={`${poppins.variable} h-full antialiased`}>
       <body className="min-h-full bg-white text-ink">
         {/* Enables the reveal animation only when JavaScript runs; without it everything shows. */}
         <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');" }} />

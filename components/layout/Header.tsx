@@ -104,6 +104,9 @@ export default function Header() {
   const { t, href } = useI18n();
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [highlight, setHighlight] = useState({ left: 0, width: 0, visible: false });
+  const moveHighlight = (element: HTMLElement) =>
+    setHighlight({ left: element.offsetLeft, width: element.offsetWidth, visible: true });
   const active = useActiveSection();
   const isHomeRoute = pathname === '/' || pathname === '/fr' || pathname === '/en';
 
@@ -139,16 +142,34 @@ export default function Header() {
 
             <nav
               aria-label={t.nav.menu}
-              className="absolute top-1/2 left-1/2 hidden w-max -translate-x-1/2 -translate-y-1/2 items-center gap-1 whitespace-nowrap xl:flex"
+              onMouseLeave={() => setHighlight((current) => ({ ...current, visible: false }))}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                  setHighlight((current) => ({ ...current, visible: false }));
+                }
+              }}
+              className="absolute top-1/2 left-1/2 hidden w-max -translate-x-1/2 -translate-y-1/2 items-center gap-0.5 whitespace-nowrap xl:flex"
             >
+              {/* one pill that glides to the link under the pointer or the keyboard focus */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'pointer-events-none absolute top-0 h-full rounded-full bg-ink/[0.055] transition-[transform,width,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none',
+                  highlight.visible ? 'opacity-100' : 'opacity-0',
+                )}
+                style={{ width: highlight.width, transform: `translateX(${highlight.left}px)` }}
+              />
               {navigation.map((link) => (
                 <Link
                   key={link.id}
                   href={onHome(`#${link.id}`)}
                   aria-current={isActive(link.id) ? 'true' : undefined}
+                  onMouseEnter={(event) => moveHighlight(event.currentTarget)}
+                  onFocus={(event) => moveHighlight(event.currentTarget)}
                   className={cn(
-                    'rounded-full px-3 py-2 text-[14px] leading-5 font-medium tracking-[-0.01em] transition-colors duration-200',
-                    isActive(link.id) ? 'bg-ink/[0.05] text-ink' : 'text-ink-soft hover:text-ink',
+                    'relative z-10 rounded-full px-3 py-2 text-[13.5px] leading-5 font-medium transition-colors duration-200',
+                    'after:absolute after:bottom-0.5 after:left-1/2 after:h-1 after:w-1 after:-translate-x-1/2 after:rounded-full after:bg-primary after:transition-opacity after:duration-200',
+                    isActive(link.id) ? 'text-primary after:opacity-100' : 'text-ink-soft after:opacity-0 hover:text-ink focus-visible:text-ink',
                   )}
                 >
                   {link.name}

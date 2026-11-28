@@ -108,7 +108,7 @@ const en = {
         { value: '84.6%', label: 'have a phone' },
         { value: '1 city', label: 'to start' },
       ],
-      photoAlt: 'A BaraLink client holding her phone.',
+      photoAlt: 'A BaraLink worker carrying his toolbox is welcomed by a client at the door of her home.',
     },
     how: {
       heading: 'A smooth, trusted way to get things done',
@@ -672,7 +672,7 @@ const fr: typeof en = {
         { value: '84,6%', label: 'ont un téléphone' },
         { value: '1 ville', label: 'pour commencer' },
       ],
-      photoAlt: 'Une cliente BaraLink avec son téléphone.',
+      photoAlt: 'Un travailleur BaraLink, sa caisse à outils à la main, accueilli par une cliente à la porte de sa maison.',
     },
     how: {
       heading: 'Une façon simple et fiable de tout régler',

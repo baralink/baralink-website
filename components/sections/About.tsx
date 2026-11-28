@@ -38,7 +38,7 @@ export function About() {
                   style={riseDelay(index * 70)}
                 >
                   <dt className="text-[13px] leading-snug text-ink-soft sm:text-[14px]">{stat.label}</dt>
-                  <dd className="text-[28px] leading-none font-semibold tracking-[-0.045em] tabular-nums sm:text-[40px]">
+                  <dd className="text-[28px] leading-none font-semibold tracking-[-0.035em] tabular-nums sm:text-[40px]">
                     {stat.value}
                   </dd>
                 </div>
@@ -47,15 +47,15 @@ export function About() {
           </div>
 
           <div
-            className="relative aspect-[4/5] w-full max-w-[460px] justify-self-center overflow-hidden rounded-[28px] ring-1 ring-line lg:justify-self-end"
+            className="relative aspect-[4/5] w-full max-w-[480px] justify-self-center overflow-hidden rounded-[28px] ring-1 ring-line lg:justify-self-end"
             data-rise
           >
             <Image
-              src="/assets/social/client.png"
+              src="/logos/hero2.png"
               alt={t.about.photoAlt}
               fill
-              sizes="(min-width: 1024px) 460px, 100vw"
-              className="object-cover object-top"
+              sizes="(min-width: 1024px) 480px, 100vw"
+              className="object-cover object-[71%_center]"
             />
           </div>
         </div>
